@@ -1,6 +1,6 @@
 {
   "id": "korean-core",
-  "version": 3,
+  "version": 4,
   "language": "ko",
   "explanationLanguages": ["en", "vi"],
   "title": { "en": "Korean", "vi": "Tiếng Hàn" },
@@ -88,6 +88,42 @@
           "korean": "저는 민수예요.",
           "meaning": { "en": "I am Minsu." }
         }
+      ]
+    },
+    {
+      "id": "sino-korean-numbers",
+      "name": { "en": "Sino-Korean numbers", "vi": "Số Hán-Hàn" },
+      "explanation": {
+        "en": "Korean has two number systems. Sino-Korean numbers (일, 이, 삼…) come from Chinese and are used for dates, minutes, money, and phone numbers. One to ten: 일 이 삼 사 오 육 칠 팔 구 십.",
+        "vi": "Tiếng Hàn có hai hệ số đếm. Số Hán-Hàn (일, 이, 삼…) gốc Trung Quốc, dùng cho ngày tháng, phút, tiền và số điện thoại. Từ một đến mười: 일 이 삼 사 오 육 칠 팔 구 십."
+      },
+      "examples": [
+        { "korean": "삼", "meaning": { "en": "three (as in March, 삼월)" } },
+        { "korean": "십", "meaning": { "en": "ten (as in 10 minutes, 십 분)" } }
+      ]
+    },
+    {
+      "id": "native-korean-numbers",
+      "name": { "en": "Native Korean numbers", "vi": "Số thuần Hàn" },
+      "explanation": {
+        "en": "The second system is native Korean: 하나, 둘, 셋, 넷, 다섯… It is used for counting things and people (one apple, two tickets) and for hours when telling time. Beginners only need one to five at first.",
+        "vi": "Hệ thứ hai là số thuần Hàn: 하나, 둘, 셋, 넷, 다섯… Dùng để đếm đồ vật, con người và chỉ giờ. Người mới chỉ cần một đến năm."
+      },
+      "examples": [
+        { "korean": "하나, 둘, 셋!", "meaning": { "en": "one, two, three! (counting down)" } },
+        { "korean": "사과 둘", "meaning": { "en": "two apples" } }
+      ]
+    },
+    {
+      "id": "telling-time",
+      "name": { "en": "Telling time", "vi": "Nói giờ" },
+      "explanation": {
+        "en": "Time mixes both systems: hours use native numbers, minutes use Sino-Korean. 한 시 = one o'clock (한 is the counting form of 하나), 두 시 = two o'clock, 삼십 분 = thirty minutes. 지금 means 'now'.",
+        "vi": "Giờ giấc dùng cả hai hệ: giờ dùng số thuần Hàn, phút dùng số Hán-Hàn. 한 시 = một giờ (한 là dạng đếm của 하나), 두 시 = hai giờ, 삼십 분 = ba mươi phút. 지금 nghĩa là 'bây giờ'."
+      },
+      "examples": [
+        { "korean": "지금 한 시예요.", "meaning": { "en": "It is one o'clock now." } },
+        { "korean": "두 시 십 분", "meaning": { "en": "2:10 — native hour, Sino minutes" } }
       ]
     }
   ],
@@ -281,6 +317,126 @@
       "romanization": "mannaseo bangawoyo",
       "meaning": { "en": "nice to meet you", "vi": "rất vui được gặp bạn" },
       "formality": "POLITE"
+    },
+    {
+      "id": "sino-1",
+      "korean": "일",
+      "romanization": "il",
+      "meaning": { "en": "one (Sino)", "vi": "một (Hán-Hàn)" }
+    },
+    {
+      "id": "sino-2",
+      "korean": "이",
+      "romanization": "i",
+      "meaning": { "en": "two (Sino)", "vi": "hai (Hán-Hàn)" }
+    },
+    {
+      "id": "sino-3",
+      "korean": "삼",
+      "romanization": "sam",
+      "meaning": { "en": "three (Sino)", "vi": "ba (Hán-Hàn)" }
+    },
+    {
+      "id": "sino-4",
+      "korean": "사",
+      "romanization": "sa",
+      "meaning": { "en": "four (Sino)", "vi": "bốn (Hán-Hàn)" }
+    },
+    {
+      "id": "sino-5",
+      "korean": "오",
+      "romanization": "o",
+      "meaning": { "en": "five (Sino)", "vi": "năm (Hán-Hàn)" }
+    },
+    {
+      "id": "sino-6",
+      "korean": "육",
+      "romanization": "yuk",
+      "meaning": { "en": "six (Sino)", "vi": "sáu (Hán-Hàn)" }
+    },
+    {
+      "id": "sino-7",
+      "korean": "칠",
+      "romanization": "chil",
+      "meaning": { "en": "seven (Sino)", "vi": "bảy (Hán-Hàn)" }
+    },
+    {
+      "id": "sino-8",
+      "korean": "팔",
+      "romanization": "pal",
+      "meaning": { "en": "eight (Sino)", "vi": "tám (Hán-Hàn)" }
+    },
+    {
+      "id": "sino-9",
+      "korean": "구",
+      "romanization": "gu",
+      "meaning": { "en": "nine (Sino)", "vi": "chín (Hán-Hàn)" }
+    },
+    {
+      "id": "sino-10",
+      "korean": "십",
+      "romanization": "sip",
+      "meaning": { "en": "ten (Sino)", "vi": "mười (Hán-Hàn)" }
+    },
+    {
+      "id": "native-1",
+      "korean": "하나",
+      "romanization": "hana",
+      "meaning": { "en": "one (native)", "vi": "một (thuần Hàn)" }
+    },
+    {
+      "id": "native-2",
+      "korean": "둘",
+      "romanization": "dul",
+      "meaning": { "en": "two (native)", "vi": "hai (thuần Hàn)" }
+    },
+    {
+      "id": "native-3",
+      "korean": "셋",
+      "romanization": "set",
+      "meaning": { "en": "three (native)", "vi": "ba (thuần Hàn)" }
+    },
+    {
+      "id": "native-4",
+      "korean": "넷",
+      "romanization": "net",
+      "meaning": { "en": "four (native)", "vi": "bốn (thuần Hàn)" }
+    },
+    {
+      "id": "native-5",
+      "korean": "다섯",
+      "romanization": "daseot",
+      "meaning": { "en": "five (native)", "vi": "năm (thuần Hàn)" }
+    },
+    {
+      "id": "counting-han",
+      "korean": "한",
+      "romanization": "han",
+      "meaning": { "en": "one (form of 하나 used before counters: 한 시)", "vi": "một (dạng đếm: 한 시)" }
+    },
+    {
+      "id": "counting-du",
+      "korean": "두",
+      "romanization": "du",
+      "meaning": { "en": "two (form of 둘 used before counters: 두 시)", "vi": "hai (dạng đếm: 두 시)" }
+    },
+    {
+      "id": "si-hour",
+      "korean": "시",
+      "romanization": "si",
+      "meaning": { "en": "o'clock / hour", "vi": "giờ" }
+    },
+    {
+      "id": "bun-minute",
+      "korean": "분",
+      "romanization": "bun",
+      "meaning": { "en": "minute", "vi": "phút" }
+    },
+    {
+      "id": "jigeum",
+      "korean": "지금",
+      "romanization": "jigeum",
+      "meaning": { "en": "now", "vi": "bây giờ" }
     }
   ],
   "levels": [
@@ -792,6 +948,351 @@
                     },
                     "body": {
                       "en": "Learners often stress about saying 안녕하세요 perfectly, but Koreans read your bow first. A small nod with your greeting reads as polite even if your pronunciation slips; a flat 안녕 to an elder with no bow reads as rude even if said flawlessly."
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "numbers-and-time",
+          "title": { "en": "Numbers and Time", "vi": "Số đếm và Giờ giấc" },
+          "scenarios": [
+            {
+              "id": "counting-and-clocks",
+              "title": { "en": "Counting and Clocks" },
+              "objective": {
+                "en": "Count in both Korean number systems and tell the hour."
+              },
+              "lessons": [
+                {
+                  "id": "sino-numbers",
+                  "title": { "en": "Sino-Korean numbers 1–10" },
+                  "objective": {
+                    "en": "Count from one to ten in Sino-Korean numbers."
+                  },
+                  "steps": [
+                    {
+                      "type": "SITUATION",
+                      "text": {
+                        "en": "You are buying a bus ticket in Seoul and the clerk says the platform number. Numbers are everywhere — and Korean has two sets of them. First: the Sino-Korean set, used for dates, minutes, money, and phone numbers."
+                      }
+                    },
+                    {
+                      "type": "VOCABULARY",
+                      "vocabularyIds": [
+                        "sino-1",
+                        "sino-2",
+                        "sino-3",
+                        "sino-4",
+                        "sino-5",
+                        "sino-6",
+                        "sino-7",
+                        "sino-8",
+                        "sino-9",
+                        "sino-10"
+                      ]
+                    },
+                    { "type": "CONCEPT", "conceptId": "sino-korean-numbers" },
+                    { "type": "EXERCISE", "exerciseId": "match-sino-numbers" },
+                    { "type": "EXERCISE", "exerciseId": "listen-sino-sam" },
+                    { "type": "EXERCISE", "exerciseId": "listen-sino-chil" },
+                    { "type": "EXERCISE", "exerciseId": "fill-sino-ten" },
+                    { "type": "EXERCISE", "exerciseId": "translate-sino-five" },
+                    { "type": "EXERCISE", "exerciseId": "speak-sino-one" }
+                  ],
+                  "exercises": [
+                    {
+                      "id": "match-sino-numbers",
+                      "type": "MATCH_PAIRS",
+                      "conceptIds": ["sino-korean-numbers"],
+                      "instruction": {
+                        "en": "Match each Sino-Korean number to its meaning."
+                      },
+                      "pairs": [
+                        { "korean": "일", "meaning": { "en": "one" } },
+                        { "korean": "이", "meaning": { "en": "two" } },
+                        { "korean": "삼", "meaning": { "en": "three" } },
+                        { "korean": "오", "meaning": { "en": "five" } }
+                      ]
+                    },
+                    {
+                      "id": "listen-sino-sam",
+                      "type": "LISTEN_AND_SELECT",
+                      "conceptIds": ["sino-korean-numbers"],
+                      "instruction": {
+                        "en": "Listen and choose the number you heard."
+                      },
+                      "audioText": "삼",
+                      "options": [
+                        { "korean": "삼", "meaning": { "en": "three" } },
+                        { "korean": "사", "meaning": { "en": "four" } },
+                        { "korean": "일", "meaning": { "en": "one" } }
+                      ],
+                      "correctIndex": 0
+                    },
+                    {
+                      "id": "listen-sino-chil",
+                      "type": "LISTEN_AND_SELECT",
+                      "conceptIds": ["sino-korean-numbers"],
+                      "instruction": {
+                        "en": "Listen and choose the number you heard."
+                      },
+                      "audioText": "칠",
+                      "options": [
+                        { "korean": "십", "meaning": { "en": "ten" } },
+                        { "korean": "칠", "meaning": { "en": "seven" } },
+                        { "korean": "구", "meaning": { "en": "nine" } }
+                      ],
+                      "correctIndex": 1
+                    },
+                    {
+                      "id": "fill-sino-ten",
+                      "type": "FILL_BLANK",
+                      "conceptIds": ["sino-korean-numbers"],
+                      "instruction": {
+                        "en": "Complete the count: eight, nine, …"
+                      },
+                      "sentence": "팔, 구, ___",
+                      "acceptedAnswers": ["십"],
+                      "translation": { "en": "eight, nine, ten" }
+                    },
+                    {
+                      "id": "translate-sino-five",
+                      "type": "TRANSLATE_TO_KOREAN",
+                      "conceptIds": ["sino-korean-numbers"],
+                      "instruction": { "en": "Type it in Korean." },
+                      "prompt": { "en": "five (Sino-Korean)" },
+                      "acceptedAnswers": ["오"]
+                    },
+                    {
+                      "id": "speak-sino-one",
+                      "type": "SPEAK",
+                      "conceptIds": ["sino-korean-numbers"],
+                      "instruction": { "en": "Say 'one' in Sino-Korean." },
+                      "targetText": "일",
+                      "translation": { "en": "one" }
+                    }
+                  ],
+                  "cultureReward": {
+                    "kind": "FACT",
+                    "title": { "en": "Numbers you already half-know" },
+                    "body": {
+                      "en": "Sino-Korean numbers came from Chinese over a thousand years ago, which is why they sound close to numbers in Japanese (ichi/il, san/sam) and some Chinese dialects. Korean phone numbers are read entirely in this system — 오일공 is 510."
+                    }
+                  }
+                },
+                {
+                  "id": "native-numbers",
+                  "title": { "en": "Native Korean numbers 1–5" },
+                  "objective": {
+                    "en": "Count things using native Korean numbers one to five."
+                  },
+                  "steps": [
+                    {
+                      "type": "SITUATION",
+                      "text": {
+                        "en": "At a café you want two coffees. For counting actual things — cups, tickets, people — Koreans switch to the second system: native Korean numbers."
+                      }
+                    },
+                    {
+                      "type": "VOCABULARY",
+                      "vocabularyIds": [
+                        "native-1",
+                        "native-2",
+                        "native-3",
+                        "native-4",
+                        "native-5"
+                      ]
+                    },
+                    { "type": "CONCEPT", "conceptId": "native-korean-numbers" },
+                    { "type": "EXERCISE", "exerciseId": "match-native-numbers" },
+                    { "type": "EXERCISE", "exerciseId": "listen-native-dul" },
+                    { "type": "EXERCISE", "exerciseId": "fill-native-three" },
+                    { "type": "EXERCISE", "exerciseId": "arrange-count-three" },
+                    { "type": "EXERCISE", "exerciseId": "translate-native-one" },
+                    { "type": "EXERCISE", "exerciseId": "speak-native-five" }
+                  ],
+                  "exercises": [
+                    {
+                      "id": "match-native-numbers",
+                      "type": "MATCH_PAIRS",
+                      "conceptIds": ["native-korean-numbers"],
+                      "instruction": {
+                        "en": "Match each native Korean number to its meaning."
+                      },
+                      "pairs": [
+                        { "korean": "하나", "meaning": { "en": "one" } },
+                        { "korean": "둘", "meaning": { "en": "two" } },
+                        { "korean": "셋", "meaning": { "en": "three" } },
+                        { "korean": "넷", "meaning": { "en": "four" } }
+                      ]
+                    },
+                    {
+                      "id": "listen-native-dul",
+                      "type": "LISTEN_AND_SELECT",
+                      "conceptIds": ["native-korean-numbers"],
+                      "instruction": {
+                        "en": "Listen and choose the number you heard."
+                      },
+                      "audioText": "둘",
+                      "options": [
+                        { "korean": "둘", "meaning": { "en": "two" } },
+                        { "korean": "셋", "meaning": { "en": "three" } },
+                        { "korean": "하나", "meaning": { "en": "one" } }
+                      ],
+                      "correctIndex": 0
+                    },
+                    {
+                      "id": "fill-native-three",
+                      "type": "FILL_BLANK",
+                      "conceptIds": ["native-korean-numbers"],
+                      "instruction": {
+                        "en": "Complete the count: one, two, …"
+                      },
+                      "sentence": "하나, 둘, ___",
+                      "acceptedAnswers": ["셋"],
+                      "translation": { "en": "one, two, three" }
+                    },
+                    {
+                      "id": "arrange-count-three",
+                      "type": "ARRANGE_TOKENS",
+                      "conceptIds": ["native-korean-numbers"],
+                      "instruction": {
+                        "en": "Count from one to three in order."
+                      },
+                      "tokens": ["하나", "둘", "셋"],
+                      "distractors": ["넷"],
+                      "translation": { "en": "one, two, three" }
+                    },
+                    {
+                      "id": "translate-native-one",
+                      "type": "TRANSLATE_TO_KOREAN",
+                      "conceptIds": ["native-korean-numbers"],
+                      "instruction": { "en": "Type it in Korean." },
+                      "prompt": { "en": "one (native, for counting things)" },
+                      "acceptedAnswers": ["하나"]
+                    },
+                    {
+                      "id": "speak-native-five",
+                      "type": "SPEAK",
+                      "conceptIds": ["native-korean-numbers"],
+                      "instruction": { "en": "Say 'five' in native Korean." },
+                      "targetText": "다섯",
+                      "translation": { "en": "five" }
+                    }
+                  ],
+                  "cultureReward": {
+                    "kind": "OBSERVATION",
+                    "title": { "en": "하나, 둘, 셋 — smile!" },
+                    "body": {
+                      "en": "When Koreans take a group photo, the person with the camera counts 하나, 둘, 셋! before the shutter — the same three words you just learned. Karaoke songs and drinking toasts start the same way."
+                    }
+                  }
+                },
+                {
+                  "id": "telling-the-time",
+                  "title": { "en": "Telling the time" },
+                  "objective": {
+                    "en": "Say the hour using native numbers with 시."
+                  },
+                  "steps": [
+                    {
+                      "type": "SITUATION",
+                      "text": {
+                        "en": "A friend texts: what time do we meet? Here is the twist that surprises every learner — Korean time mixes both number systems in a single phrase."
+                      }
+                    },
+                    {
+                      "type": "VOCABULARY",
+                      "vocabularyIds": [
+                        "counting-han",
+                        "counting-du",
+                        "si-hour",
+                        "bun-minute",
+                        "jigeum"
+                      ]
+                    },
+                    { "type": "CONCEPT", "conceptId": "telling-time" },
+                    { "type": "EXERCISE", "exerciseId": "match-time-words" },
+                    { "type": "EXERCISE", "exerciseId": "listen-han-si" },
+                    { "type": "EXERCISE", "exerciseId": "fill-du-si" },
+                    { "type": "EXERCISE", "exerciseId": "arrange-jigeum-han-si" },
+                    { "type": "EXERCISE", "exerciseId": "translate-minute" },
+                    { "type": "EXERCISE", "exerciseId": "speak-han-si" }
+                  ],
+                  "exercises": [
+                    {
+                      "id": "match-time-words",
+                      "type": "MATCH_PAIRS",
+                      "conceptIds": ["telling-time"],
+                      "instruction": {
+                        "en": "Match each time word to its meaning."
+                      },
+                      "pairs": [
+                        { "korean": "시", "meaning": { "en": "o'clock" } },
+                        { "korean": "분", "meaning": { "en": "minute" } },
+                        { "korean": "지금", "meaning": { "en": "now" } }
+                      ]
+                    },
+                    {
+                      "id": "listen-han-si",
+                      "type": "LISTEN_AND_SELECT",
+                      "conceptIds": ["telling-time", "native-korean-numbers"],
+                      "instruction": { "en": "Listen. What time is it?" },
+                      "audioText": "한 시",
+                      "options": [
+                        { "meaning": { "en": "one o'clock" } },
+                        { "meaning": { "en": "two o'clock" } },
+                        { "meaning": { "en": "ten minutes" } }
+                      ],
+                      "correctIndex": 0
+                    },
+                    {
+                      "id": "fill-du-si",
+                      "type": "FILL_BLANK",
+                      "conceptIds": ["telling-time", "native-korean-numbers"],
+                      "instruction": {
+                        "en": "Complete the phrase for 'two o'clock'."
+                      },
+                      "sentence": "___ 시",
+                      "acceptedAnswers": ["두"],
+                      "translation": { "en": "두 시 (two o'clock)" }
+                    },
+                    {
+                      "id": "arrange-jigeum-han-si",
+                      "type": "ARRANGE_TOKENS",
+                      "conceptIds": ["telling-time"],
+                      "instruction": {
+                        "en": "Arrange the words: \"It is one o'clock now.\""
+                      },
+                      "tokens": ["지금", "한", "시예요"],
+                      "distractors": ["두"],
+                      "translation": { "en": "It is one o'clock now." }
+                    },
+                    {
+                      "id": "translate-minute",
+                      "type": "TRANSLATE_TO_KOREAN",
+                      "conceptIds": ["telling-time"],
+                      "instruction": { "en": "Type it in Korean." },
+                      "prompt": { "en": "minute" },
+                      "acceptedAnswers": ["분"]
+                    },
+                    {
+                      "id": "speak-han-si",
+                      "type": "SPEAK",
+                      "conceptIds": ["telling-time"],
+                      "instruction": { "en": "Say 'one o'clock' out loud." },
+                      "targetText": "한 시",
+                      "translation": { "en": "one o'clock" }
+                    }
+                  ],
+                  "cultureReward": {
+                    "kind": "MISUNDERSTANDING",
+                    "title": { "en": "Why two number systems in one phrase?" },
+                    "body": {
+                      "en": "1:30 is 한 시 삼십 분 — a native-Korean hour glued to Sino-Korean minutes. Learners assume they misheard, but it is the rule, not an exception. Even Koreans cannot explain why; it is simply how the clock has always been read."
                     }
                   }
                 }
