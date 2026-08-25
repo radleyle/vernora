@@ -42,3 +42,20 @@ export async function apiPost<T>(
   }
   return response.json() as Promise<T>;
 }
+
+/**
+ * DELETE returns 204 with an empty body, so unlike apiGet/apiPost there is
+ * no JSON to parse — trying would throw on the empty response.
+ */
+export async function apiDelete(
+  path: string,
+  accessToken: string,
+): Promise<void> {
+  const response = await fetch(`${API_URL}${path}`, {
+    method: "DELETE",
+    headers: { Authorization: `Bearer ${accessToken}` },
+  });
+  if (!response.ok) {
+    throw new Error(`API request failed: ${response.status} on ${path}`);
+  }
+}

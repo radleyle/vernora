@@ -11,6 +11,7 @@ import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
 import org.springframework.test.web.servlet.MockMvc;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import org.springframework.test.web.servlet.request.RequestPostProcessor;
@@ -109,6 +110,45 @@ class PhrasesApiIntegrationTest {
                 .andExpect(status().isUnauthorized());
 
         mockMvc.perform(get("/v1/saved-phrases")).andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void deletingYourOwnPhraseReturns204AndRemovesTheRow() throws Exception {
+        mockMvc.perform(postPhrase(phraseJson(
+                        "11111111-0000-4000-8000-000000000007", "감사합니다"), asUser(USER)))
+                .andExpect(status().isCreated());
+
+        mockMvc.perform(delete("/v1/saved-phrases/{id}",
+                        "11111111-0000-4000-8000-000000000007").with(asUser(USER)))
+                .andExpect(status().isNoContent());
+
+        Assertions.assertEquals(0, phraseRowCount());
+
+        // Second delete: same end state, reported as "nothing to do".
+        mockMvc.perform(delete("/v1/saved-phrases/{id}",
+                        "11111111-0000-4000-8000-000000000007").with(asUser(USER)))
+                .andExpect(status().isNotFound());
+    }
+
+    @Test
+    void cannotDeleteAnotherUsersPhrase() throws Exception {
+        mockMvc.perform(postPhrase(phraseJson(
+                        "11111111-0000-4000-8000-000000000008", "만나서 반가워요"), asUser(USER)))
+                .andExpect(status().isCreated());
+
+        // Correct UUID, wrong user: 404, and the row survives.
+        mockMvc.perform(delete("/v1/saved-phrases/{id}",
+                        "11111111-0000-4000-8000-000000000008").with(asUser(OTHER_USER)))
+                .andExpect(status().isNotFound());
+
+        Assertions.assertEquals(1, phraseRowCount());
+    }
+
+    @Test
+    void deleteRequiresAuthentication() throws Exception {
+        mockMvc.perform(delete("/v1/saved-phrases/{id}",
+                        "11111111-0000-4000-8000-000000000009"))
+                .andExpect(status().isUnauthorized());
     }
 
     private org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder postPhrase(

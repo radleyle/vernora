@@ -1,14 +1,16 @@
 import { Link, Stack } from "expo-router";
-import { Pressable, ScrollView, StyleSheet, Text } from "react-native";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { Card } from "../components/ui";
-import { useSavedPhrases } from "../features/phrases/use-saved-phrases";
+import { useRemovePhrase, useSavedPhrases } from "../features/phrases/use-saved-phrases";
 import { speakKorean } from "../lib/tts";
 import { useSession } from "../providers/session-provider";
+
 
 export default function PhrasesScreen() {
   const { session } = useSession();
   const phrases = useSavedPhrases();
-
+  const removePhrase = useRemovePhrase();
+  
   if (!session) {
     return (
       <ScrollView style={styles.container}>
@@ -43,18 +45,28 @@ export default function PhrasesScreen() {
         </Text>
       )}
       {phrases.data?.phrases.map((phrase) => (
-        <Pressable
-          key={phrase.phraseId}
-          onPress={() => speakKorean(phrase.korean)}
-        >
-          <Card>
-            <Text style={styles.korean}>🔊 {phrase.korean}</Text>
-            {phrase.romanization ? (
-              <Text style={styles.muted}>{phrase.romanization}</Text>
-            ) : null}
-            <Text style={styles.meaning}>{phrase.meaningEn}</Text>
-          </Card>
-        </Pressable>
+        <Card key={phrase.phraseId}>
+          <View style={styles.phraseRow}>
+            <Pressable
+              style={styles.phraseSpeak}
+              onPress={() => speakKorean(phrase.korean)}
+            >
+              <Text style={styles.korean}>🔊 {phrase.korean}</Text>
+              {phrase.romanization ? (
+                <Text style={styles.muted}>{phrase.romanization}</Text>
+              ) : null}
+              <Text style={styles.meaning}>{phrase.meaningEn}</Text>
+            </Pressable>
+            <Pressable
+              onPress={() => removePhrase.mutate(phrase.phraseId)}
+              disabled={removePhrase.isPending}
+              hitSlop={8}
+              style={styles.removeHit}
+            >
+              <Text style={styles.remove}>Remove</Text>
+            </Pressable>
+          </View>
+        </Card>
       ))}
     </ScrollView>
   );
@@ -68,4 +80,18 @@ const styles = StyleSheet.create({
   error: { color: "#b91c1c" },
   korean: { fontSize: 18, fontWeight: "700", marginBottom: 2 },
   meaning: { fontSize: 15, color: "#374151" },
+  phraseRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    gap: 8,
+  },
+  phraseSpeak: { flex: 1 },
+  removeHit: {
+    backgroundColor: "#fef2f2",
+    borderRadius: 8,
+    paddingVertical: 8,
+    paddingHorizontal: 12,
+  },
+  remove: { color: "#b91c1c", fontWeight: "700", fontSize: 13 },
 });

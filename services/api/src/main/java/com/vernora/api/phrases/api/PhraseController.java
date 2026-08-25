@@ -7,7 +7,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
@@ -40,5 +42,19 @@ public class PhraseController {
     @GetMapping("/v1/saved-phrases")
     public SavedPhrasesResponse list(@AuthenticationPrincipal Jwt jwt) {
         return phraseService.list(UUID.fromString(jwt.getSubject()));
+    }
+
+    /**
+     * 204 when removed, 404 when this user has no such phrase. Idempotent in
+     * effect: deleting twice ends in the same state, the second call just
+     * reports there was nothing to do.
+     */
+    @DeleteMapping("/v1/saved-phrases/{phraseId}")
+    public ResponseEntity<Void> remove(
+            @PathVariable UUID phraseId, @AuthenticationPrincipal Jwt jwt) {
+        var userId = UUID.fromString(jwt.getSubject());
+        boolean removed = phraseService.remove(userId, phraseId);
+        return ResponseEntity.status(removed ? HttpStatus.NO_CONTENT : HttpStatus.NOT_FOUND)
+                .build();
     }
 }

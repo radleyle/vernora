@@ -70,4 +70,9 @@ public class PhraseService {
                         .toList();
         return new SavedPhrasesResponse(rows);
     }
+
+    /** @return true if the phrase existed and was removed, false otherwise. */
+    public boolean remove(UUID userId, UUID phraseId) {
+        return phrases.deleteByUserIdAndPhraseId(userId, phraseId) == 1;
+    }
 }

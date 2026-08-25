@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { apiGet, apiPost } from "../../lib/api";
+import { apiDelete, apiGet, apiPost } from "../../lib/api";
 import { useSession } from "../../providers/session-provider";
 
 export type SavedPhrase = {
@@ -59,6 +59,24 @@ export function useSavePhrase() {
     },
     retry: false,
     onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ["saved-phrases"] });
+    },
+  });
+}
+
+export function useRemovePhrase() {
+  const { session } = useSession();
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (phraseId: string) => {
+      if (!session) return;
+      await apiDelete(`/v1/saved-phrases/${phraseId}`, session.access_token);
+    },
+    retry: false,
+    onSuccess: () => {
+      // Same key the list and the vocab Save buttons read: removing here
+      // flips that word back to "Save" in any open lesson.
       void queryClient.invalidateQueries({ queryKey: ["saved-phrases"] });
     },
   });
