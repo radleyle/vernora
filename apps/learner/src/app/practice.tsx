@@ -110,6 +110,7 @@ export default function PracticeScreen() {
             // Remount per item so exercise-local state resets.
             key={`${current.exercise.id}/${index}`}
             exercise={current.exercise}
+            onSkip={() => setStepDone(true)}
             onComplete={(correct) => {
               setStepDone(true);
               if (correct) setCorrectCount((count) => count + 1);

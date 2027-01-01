@@ -105,6 +105,7 @@ export default function ReviewScreen() {
               // Remount per item so exercise-local state resets.
               key={`${current.courseId}/${current.exerciseId}/${index}`}
               exercise={exercise}
+              onSkip={() => setStepDone(true)}
               onComplete={(correct) => {
                 setStepDone(true);
                 if (correct) setCorrectCount((count) => count + 1);

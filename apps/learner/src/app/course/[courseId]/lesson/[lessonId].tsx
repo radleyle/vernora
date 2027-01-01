@@ -88,6 +88,7 @@ export default function LessonPlayerScreen() {
             // Remount per step so exercise-local state resets.
             key={exercise.id}
             exercise={exercise}
+            onSkip={() => setStepDone(true)}
             onComplete={(correct) => {
               setResults((current) => ({ ...current, [exercise.id]: correct }));
               setStepDone(true);

@@ -106,4 +106,6 @@ See [`docs/deployment.md`](./docs/deployment.md). Short version:
 
 ## Status
 
-In active development. Live: course catalog, lesson player with graded exercises, progress tracking, spaced-repetition reviews, concept mastery + recommendations, culture rewards, and saved phrases. Deployed at [vernora.vercel.app](https://vernora.vercel.app) (API on Render, database and auth on Supabase).
+In active development. Built: course catalog, lesson player with graded exercises, progress tracking, spaced-repetition reviews, concept mastery + recommendations, culture rewards, and saved phrases.
+
+Deployed at [vernora.vercel.app](https://vernora.vercel.app) (API on Render, database and auth on Supabase). The API sleeps when idle, so the first load can take a couple of minutes. Progress and next steps are in the [roadmap](./vernora-description.md#30-development-roadmap).

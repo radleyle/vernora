@@ -1819,38 +1819,53 @@ Do not promise that an unlimited production service will cost the developer $0 f
 
 # 30. Development Roadmap
 
+## Current status (2026-12-31)
+
+A ticked box in sections 30, 31, and 35 means the feature is built in this repository. It does not mean it is running in production.
+
+- **Built:** lessons 1–16, course version 4, and CI on every push (last run green, 2026-08-30).
+- **Production is up:** Supabase was restored, the API health check returns `UP`, and course version 4 is live. The free Supabase project pauses again after about a week of low activity.
+
+### Next steps, in order
+
+1. [x] **Restore production.** Restore the Supabase project (possible for up to 1 year after a pause), use the Session pooler for `DB_URL` and `DB_USER` on Render, then redeploy. Done when `/actuator/health` returns `UP`.
+2. [x] **Publish course version 4** by seeding Supabase. Done when the live outline shows Numbers and Time.
+3. [ ] **Render `FILL_BLANK` exercises.** The course has 6, and each currently shows "not supported yet" with a Skip button that records a correct answer, which inflates mastery.
+4. [ ] **Run the API on local Kubernetes** with kind: manifest, Secret, probes, two replicas. For learning only; Render stays production.
+5. [ ] **Start Phase 4, offline synchronization,** beginning with SQLite and local attempts.
+
 ## Phase 1: Product foundation — 1 week
 
-- [ ] Finalize the A0–A1 curriculum
-- [ ] Select the first three scenarios
-- [ ] Define content JSON/schema
+- [ ] Finalize the A0–A1 curriculum *(A0 has 3 units, 7 lessons; A1 not started)*
+- [x] Select the first three scenarios
+- [x] Define content JSON/schema
 - [ ] Create low-fidelity wireframes
 - [ ] Define scenario success criteria
-- [ ] Record architecture decisions
+- [x] Record architecture decisions
 
 ## Phase 2: Backend foundation — 2 weeks
 
-- [ ] Create the Spring Boot project
-- [ ] Configure Gradle
-- [ ] Add PostgreSQL
-- [ ] Add Flyway
-- [ ] Add Supabase JWT validation
-- [ ] Implement course and lesson APIs
-- [ ] Add Docker Compose
+- [x] Create the Spring Boot project
+- [x] Configure Gradle
+- [x] Add PostgreSQL
+- [x] Add Flyway
+- [x] Add Supabase JWT validation
+- [x] Implement course and lesson APIs
+- [x] Add Docker Compose
 - [ ] Add OpenAPI
-- [ ] Add Testcontainers
+- [x] Add Testcontainers
 
 ## Phase 3: Learning vertical slice — 2 weeks
 
-- [ ] Create the Expo mobile project
-- [ ] Add navigation
+- [x] Create the Expo mobile project *(web-first, see ADR 0003)*
+- [x] Add navigation
 - [ ] Add SQLite
-- [ ] Implement one complete unit
-- [ ] Implement the exercise engine
-- [ ] Store attempts locally
-- [ ] Implement progress
-- [ ] Add device TTS
-- [ ] Add basic review scheduling
+- [x] Implement one complete unit
+- [ ] Implement the exercise engine *(6 types render; `FILL_BLANK` has no renderer)*
+- [ ] Store attempts locally *(stored on the server only)*
+- [x] Implement progress
+- [x] Add device TTS
+- [x] Add basic review scheduling
 
 **Milestone:** A learner can install the app and complete one meaningful lesson.
 
@@ -1860,7 +1875,7 @@ Do not promise that an unlimited production service will cost the developer $0 f
 - [ ] Implement sync push
 - [ ] Implement sync pull
 - [ ] Add cursors
-- [ ] Add idempotency
+- [x] Add idempotency *(attempts and saved phrases)*
 - [ ] Add retry/backoff
 - [ ] Add duplicate and multi-device tests
 
@@ -1869,10 +1884,10 @@ Do not promise that an unlimited production service will cost the developer $0 f
 ## Phase 5: Practical differentiation — 2 weeks
 
 - [ ] Quick Translate
-- [ ] Saved phrases
+- [x] Saved phrases
 - [ ] Destination Mode
 - [ ] Slang and abbreviations
-- [ ] Culture Rewards
+- [x] Culture Rewards
 - [ ] Drama-inspired lessons
 - [ ] Fact of the Day
 
@@ -1919,22 +1934,22 @@ Estimated duration:
 
 The MVP is complete when:
 
-- [ ] A new user can create an account.
+- [x] A new user can create an account.
 - [ ] The user can enroll in Korean.
-- [ ] At least one complete A0/A1 unit is available.
+- [x] At least one complete A0/A1 unit is available.
 - [ ] The unit can be downloaded.
 - [ ] The user can complete the unit offline.
 - [ ] Attempts synchronize without duplication.
-- [ ] At least five exercise types work.
-- [ ] At least one speaking exercise works.
+- [x] At least five exercise types work.
+- [ ] At least one speaking exercise works. *(listen and self-report only; no recording)*
 - [ ] At least one conversation mission works.
-- [ ] Review items are scheduled from mistakes.
+- [x] Review items are scheduled from mistakes.
 - [ ] Quick Translate works for Korean and English.
-- [ ] The user can save translated phrases.
-- [ ] A Culture Reward appears after lesson completion.
+- [ ] The user can save translated phrases. *(saves lesson vocabulary; no translation yet)*
+- [x] A Culture Reward appears after lesson completion.
 - [ ] AI failure does not prevent lesson completion.
 - [ ] The admin can publish a new lesson version.
-- [ ] Core backend integration tests pass.
+- [x] Core backend integration tests pass.
 - [ ] Core mobile E2E flow passes.
 - [ ] At least ten real learners have tested the application.
 
@@ -2022,7 +2037,7 @@ Do not build these during the MVP:
 - Redis
 - Kafka
 - Microservices
-- Kubernetes
+- Production Kubernetes (a local learning cluster is planned, see section 30)
 - Terraform
 - AWS infrastructure
 - Licensed celebrity or television content
@@ -2034,49 +2049,49 @@ Do not build these during the MVP:
 
 ## Epic 1: Repository and development environment
 
-- [ ] Create monorepo
-- [ ] Add root README
+- [x] Create monorepo
+- [x] Add root README
 - [ ] Add contribution guide
 - [ ] Add code formatting
-- [ ] Add environment-variable templates
-- [ ] Add Docker Compose
-- [ ] Add GitHub Actions
+- [x] Add environment-variable templates
+- [x] Add Docker Compose
+- [x] Add GitHub Actions
 
 ## Epic 2: Authentication
 
-- [ ] Configure Supabase project
-- [ ] Implement mobile authentication
+- [x] Configure Supabase project
+- [x] Implement mobile authentication *(web)*
 - [ ] Store tokens securely
-- [ ] Validate JWT in Spring Security
+- [x] Validate JWT in Spring Security
 - [ ] Add learner and admin roles
-- [ ] Add authorization tests
+- [x] Add authorization tests
 
 ## Epic 3: Content catalog
 
-- [ ] Create Flyway schema
-- [ ] Create course entities
-- [ ] Create lesson entities
-- [ ] Create concept entities
-- [ ] Create exercise entities
-- [ ] Build catalog endpoints
-- [ ] Seed one Korean unit
+- [x] Create Flyway schema
+- [x] Create course entities *(course content is one versioned JSON document, see ADR 0002)*
+- [x] Create lesson entities
+- [x] Create concept entities
+- [x] Create exercise entities
+- [x] Build catalog endpoints
+- [x] Seed one Korean unit
 
 ## Epic 4: Mobile lesson engine
 
 - [ ] Create SQLite schema
-- [ ] Build lesson renderer
-- [ ] Build exercise registry
-- [ ] Implement deterministic evaluation
-- [ ] Store attempts
+- [x] Build lesson renderer
+- [ ] Build exercise registry *(missing `FILL_BLANK`)*
+- [x] Implement deterministic evaluation
+- [x] Store attempts *(server)*
 - [ ] Resume interrupted lessons
 
 ## Epic 5: Progress and review
 
-- [ ] Implement concept mastery
-- [ ] Implement review scheduling
-- [ ] Build review screen
-- [ ] Track recognition versus production
-- [ ] Add failed-concept recommendations
+- [x] Implement concept mastery
+- [x] Implement review scheduling
+- [x] Build review screen
+- [x] Track recognition versus production
+- [x] Add failed-concept recommendations
 
 ## Epic 6: Synchronization
 
@@ -2090,8 +2105,8 @@ Do not build these during the MVP:
 
 ## Epic 7: Culture
 
-- [ ] Create culture schema
-- [ ] Build Culture Reward component
+- [x] Create culture schema
+- [x] Build Culture Reward component
 - [ ] Add source/license fields
 - [ ] Create original assets
 - [ ] Add report function
@@ -2101,7 +2116,7 @@ Do not build these during the MVP:
 - [ ] Add on-device translation
 - [ ] Add language-model download state
 - [ ] Add copy and TTS
-- [ ] Add saved phrases
+- [x] Add saved phrases
 - [ ] Add machine-translation warning
 
 ## Epic 9: Speaking
@@ -2136,7 +2151,7 @@ Do not build these during the MVP:
 
 ## Epic 12: Beta
 
-- [ ] Deploy backend
+- [x] Deploy backend *(Render)*
 - [ ] Deploy admin
 - [ ] Generate Android beta build
 - [ ] Recruit testers

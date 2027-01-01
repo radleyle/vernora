@@ -2,6 +2,7 @@ import type { Exercise } from "@vernora/content-schema";
 import { Text } from "react-native";
 import { Card, PrimaryButton } from "../../components/ui";
 import { ArrangeTokensExercise } from "./exercises/arrange-tokens";
+import { FillBlankExercise } from "./exercises/fill-blank";
 import { ListenAndSelectExercise } from "./exercises/listen-and-select";
 import { MatchPairsExercise } from "./exercises/match-pairs";
 import { PolitenessChoiceExercise } from "./exercises/politeness-choice";
@@ -15,9 +16,12 @@ import { TranslateToKoreanExercise } from "./exercises/translate-to-korean";
 export function ExerciseHost({
   exercise,
   onComplete,
+  onSkip,
 }: {
   exercise: Exercise;
   onComplete: (correct: boolean) => void;
+  /** Moves on without recording an attempt: a skip is not evidence. */
+  onSkip: () => void;
 }) {
   switch (exercise.type) {
     case "LISTEN_AND_SELECT":
@@ -30,6 +34,8 @@ export function ExerciseHost({
       return <PolitenessChoiceExercise exercise={exercise} onComplete={onComplete} />;
     case "TRANSLATE_TO_KOREAN":
       return <TranslateToKoreanExercise exercise={exercise} onComplete={onComplete} />;
+    case "FILL_BLANK":
+      return <FillBlankExercise exercise={exercise} onComplete={onComplete} />;
     case "SPEAK":
       return <SpeakExercise exercise={exercise} onComplete={onComplete} />;
     default:
@@ -38,7 +44,7 @@ export function ExerciseHost({
       return (
         <Card>
           <Text>This exercise type isn't supported yet.</Text>
-          <PrimaryButton label="Skip" onPress={() => onComplete(true)} />
+          <PrimaryButton label="Skip" onPress={onSkip} />
         </Card>
       );
   }
