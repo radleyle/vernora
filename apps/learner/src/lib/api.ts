@@ -13,12 +13,22 @@ export type Me = {
   email: string | null;
 };
 
+/** Keeps the status code, so callers can tell "invalid" from "try later". */
+export class ApiError extends Error {
+  constructor(
+    readonly status: number,
+    path: string,
+  ) {
+    super(`API request failed: ${status} on ${path}`);
+  }
+}
+
 export async function apiGet<T>(path: string, accessToken?: string): Promise<T> {
   const response = await fetch(`${API_URL}${path}`, {
     headers: accessToken ? { Authorization: `Bearer ${accessToken}` } : {},
   });
   if (!response.ok) {
-    throw new Error(`API request failed: ${response.status} on ${path}`);
+    throw new ApiError(response.status, path);
   }
   return response.json() as Promise<T>;
 }
@@ -38,7 +48,7 @@ export async function apiPost<T>(
     body: JSON.stringify(body),
   });
   if (!response.ok) {
-    throw new Error(`API request failed: ${response.status} on ${path}`);
+    throw new ApiError(response.status, path);
   }
   return response.json() as Promise<T>;
 }
@@ -56,6 +66,6 @@ export async function apiDelete(
     headers: { Authorization: `Bearer ${accessToken}` },
   });
   if (!response.ok) {
-    throw new Error(`API request failed: ${response.status} on ${path}`);
+    throw new ApiError(response.status, path);
   }
 }

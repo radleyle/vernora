@@ -1,5 +1,7 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { apiGet, apiPost } from "../../lib/api";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useCallback } from "react";
+import { apiGet } from "../../lib/api";
+import { flushOutbox, saveAttempt } from "../../lib/outbox";
 import { useSession } from "../../providers/session-provider";
 
 /** Mirrors the API's CourseProgressResponse. */
@@ -41,46 +43,40 @@ export function useCourseProgress(courseId: string | undefined) {
   });
 }
 
-export function useSubmitAttempt() {
+/** Sends saved answers, then refreshes everything derived from them. */
+export function useSyncAttempts() {
   const { session } = useSession();
   const queryClient = useQueryClient();
+  const userId = session?.user.id;
+  const accessToken = session?.access_token;
 
-  return useMutation({
-    mutationFn: async (attempt: AttemptSubmission) => {
+  return useCallback(async () => {
+    if (!userId || !accessToken) return;
+    const sent = await flushOutbox(userId, accessToken);
+    if (sent === 0) return;
+    for (const key of ["progress", "review-queue", "mastery", "recommendations"]) {
+      void queryClient.invalidateQueries({ queryKey: [key] });
+    }
+  }, [userId, accessToken, queryClient]);
+}
+
+export function useSubmitAttempt() {
+  const { session } = useSession();
+  const syncAttempts = useSyncAttempts();
+
+  return {
+    mutate: (attempt: AttemptSubmission) => {
       // Guests can play lessons; there is just no account to record against.
       if (!session) return;
-      await apiPost(
-        `/v1/exercises/${attempt.exerciseId}/attempts`,
-        {
-          attemptId: attempt.attemptId,
-          courseId: attempt.courseId,
-          lessonId: attempt.lessonId,
-          exerciseType: attempt.exerciseType,
-          conceptIds: attempt.conceptIds,
-          correct: attempt.correct,
-          clientCreatedAt: new Date().toISOString(),
-        },
-        session.access_token,
-      );
+      // Save first, send second: from here on, a crash can't lose the answer.
+      saveAttempt({
+        ...attempt,
+        userId: session.user.id,
+        clientCreatedAt: new Date().toISOString(),
+      });
+      void syncAttempts();
     },
-    // Retries are safe precisely because attemptId makes the write idempotent.
-    retry: 2,
-    onSuccess: (_data, attempt) => {
-      // Any cached progress and review schedule is now stale; refetch on
-      // next use. (The review screen snapshots its queue at session start,
-      // so an invalidation mid-session never reshuffles it.)
-      void queryClient.invalidateQueries({
-        queryKey: ["progress", attempt.courseId],
-      });
-      void queryClient.invalidateQueries({ queryKey: ["review-queue"] });
-      void queryClient.invalidateQueries({
-        queryKey: ["mastery", attempt.courseId],
-      });
-      void queryClient.invalidateQueries({
-        queryKey: ["recommendations", attempt.courseId],
-      });
-    },
-  });
+  };
 }
 
 /** Mirrors the API's CourseMasteryResponse; concepts arrive weakest first. */
