@@ -1,6 +1,7 @@
 package com.vernora.api.common.security;
 
 import java.util.List;
+
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -36,7 +37,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/v1/courses/*/recommendations").authenticated()
                         // Browsing the course catalog requires no account.
                         .requestMatchers(HttpMethod.GET, "/v1/courses/**").permitAll()
-                        .requestMatchers("/actuator/health").permitAll()
+                        .requestMatchers("/actuator/health/**").permitAll()
                         .anyRequest().authenticated())
                 // Validate Supabase-issued JWTs against the JWKS endpoint
                 // configured in application.yaml. No call to Supabase per
